@@ -8,7 +8,8 @@ auth stylesheet `www/public/auth-page-theme.css` and the map backdrop from
 | Path | Responsibility |
 | --- | --- |
 | `app/public/login.html` | Markup, inline styles, per-theme palette |
-| `app/public/login.js` | Validation, password toggle, sign-in, localhost demo login |
+| `app/public/login.js` | Validation, sign-in, localhost demo login |
+| `app/public/password-reveal.js`, `app/public/password-reveal.css` | The animated show/hide eye shared with `signup.html` |
 | `app/tests/test_auth_pages_frontend.py` | Static contracts for the login and signup pages |
 | `app/tests/test_web_issue_new_route.py` | Signed-in `/login` redirect |
 
@@ -24,6 +25,16 @@ auth stylesheet `www/public/auth-page-theme.css` and the map backdrop from
 - Both themes are neutral (no glow, grey focus ring).
 - Autofilled fields keep their colours via an inset box-shadow and
   `-webkit-text-fill-color`; the focused autofill rule repeats the focus ring.
+
+Password fields get the show/hide control from `password-reveal.css` and
+`password-reveal.js`, shared with the signup page. Markup is a
+`.password-field` holding the input (`.password-reveal-input`), a
+`.password-reveal-pill` and a `button[data-password-reveal]` whose
+`aria-controls` names the input. The script flips the input type, sets
+`aria-pressed` and `data-revealed`, and morphs the eyelid path; the CSS grows
+the pill and scales the pupil from those attributes, using the `--auth-*`
+tokens so both themes work. A page that lacks the button or the script keeps a
+plain password field, and `prefers-reduced-motion` turns the animation off.
 
 The "Local demo login" box renders only on `localhost` and `127.0.0.1`
 (`demoLoginAllowed()` in `login.js`).

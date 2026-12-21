@@ -450,10 +450,12 @@ def test_login_explains_disabled_legacy_accounts():
 
 def test_login_password_toggle_survives_a_mixed_version_document():
     login_js = _read(PUBLIC / "login.js")
+    reveal_js = _read(PUBLIC / "password-reveal.js")
 
-    assert "if (password && passwordToggle)" in login_js
-    assert "if (showIcon) showIcon.hidden" in login_js
-    assert "if (hideIcon) hideIcon.hidden" in login_js
+    assert "passwordToggle" not in login_js
+    assert "password-toggle" not in login_js
+    assert "if (!input || !eye) return;" in reveal_js
+    assert "data-password-reveal" in reveal_js
 
 
 def test_login_persists_returned_session_details():
