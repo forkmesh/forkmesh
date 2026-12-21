@@ -12,7 +12,6 @@
   const hint = $("#login-hint");
   const btn = $("#login-btn");
   const password = $("#password");
-  const passwordToggle = $("#password-toggle");
   const expiry = document.querySelector("[data-instance-login-expiry]");
 
   function startInstanceExpiry(deadline) {
@@ -345,23 +344,6 @@
     for (const id of ["email", "password", "totp"]) {
       $("#" + id)?.addEventListener("keydown", (e) => { if (e.key === "Enter") submitLogin(); });
     }
-  }
-  // A browser or intermediary can briefly pair a cached pre-toggle login
-  // document with the current fingerprinted script during a rollout. Treat
-  // the optional enhancement as absent in that mixed-version window instead
-  // of turning login itself into an uncaught TypeError.
-  if (password && passwordToggle) {
-    passwordToggle.addEventListener("click", () => {
-      const isVisible = password.type === "text";
-      password.type = isVisible ? "password" : "text";
-      passwordToggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
-      passwordToggle.setAttribute("title", isVisible ? "Show password" : "Hide password");
-      passwordToggle.setAttribute("aria-pressed", String(!isVisible));
-      const showIcon = $(".password-toggle-show");
-      const hideIcon = $(".password-toggle-hide");
-      if (showIcon) showIcon.hidden = !isVisible;
-      if (hideIcon) hideIcon.hidden = isVisible;
-    });
   }
   if (demoLoginAllowed()) {
     const demoBox = $("#demo-credentials");

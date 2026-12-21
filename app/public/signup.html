@@ -37,6 +37,7 @@
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/signup.js?v=${version}" defer></script>
+    <script src="/password-reveal.js?v=${version}" defer></script>
     <!-- Cloudflare Turnstile (managed). Loaded on the account forms only;
          the Worker's CSP for /signup allows challenges.cloudflare.com. -->
     <script
@@ -225,6 +226,12 @@
         color: #f5f5f5;
         font: inherit;
         font-size: 15px;
+      }
+      .password-field {
+        --password-field-bg: #101013;
+      }
+      html.light .password-field {
+        --password-field-bg: var(--auth-field-bg);
       }
       .field input:focus {
         outline: 0;
@@ -426,6 +433,7 @@
       }
     </style>
     <link rel="stylesheet" href="/auth-page-theme.css" />
+    <link rel="stylesheet" href="/password-reveal.css" />
     <link rel="stylesheet" href="/auth-mesh.css" />
     <link rel="stylesheet" href="/site-header.css" />
     <script src="/auth-mesh.js?v=${version}" defer></script>
@@ -517,14 +525,21 @@
           </div>
           <div class="field">
             <label for="acct-pass">Password</label>
-            <input
-              class="auth-input-sm"
-              id="acct-pass"
-              name="password"
-              type="password"
-              autocomplete="new-password"
-              placeholder="At least 8 characters"
-            />
+            <div class="password-field">
+              <span class="password-reveal-pill" aria-hidden="true"></span>
+              <input class="auth-input-sm password-reveal-input" id="acct-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+              <button class="password-reveal-toggle" type="button" data-password-reveal aria-controls="acct-pass" aria-label="Show password" aria-pressed="false" title="Show password">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="eye-path" d="M2 12C5 12.5 19 12.5 22 12C19 13 5 13 2 12Z"></path>
+                  <circle class="eye-pupil" cx="12" cy="12" r="2.6"></circle>
+                  <g class="eye-lashes">
+                    <path d="M6 15.5 4.6 17.5"></path>
+                    <path d="M12 16.2V18.6"></path>
+                    <path d="M18 15.5 19.4 17.5"></path>
+                  </g>
+                </svg>
+              </button>
+            </div>
           </div>
           <div class="field">
             <div class="field-head">
