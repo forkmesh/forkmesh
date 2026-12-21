@@ -20,6 +20,7 @@
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/login.js?v=${version}" defer></script>
+    <script src="/password-reveal.js?v=${version}" defer></script>
     <style>
       body[data-fm-auth] {
         --auth-page-bg: #0f0f0f;
@@ -257,43 +258,6 @@
         padding-right: 2.75rem;
       }
 
-      .password-toggle {
-        position: absolute;
-        top: 0.25rem;
-        right: 0.25rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        padding: 0;
-        border: 0;
-        border-radius: 0.5rem;
-        background: transparent;
-        color: var(--auth-icon);
-        cursor: pointer;
-        transition: color 150ms ease, background-color 150ms ease;
-      }
-
-      .password-toggle:hover {
-        color: var(--auth-text);
-        background: var(--auth-surface-strong);
-      }
-
-      .password-toggle:focus-visible {
-        outline: 0;
-        box-shadow: 0 0 0 2px var(--auth-focus);
-      }
-
-      .password-toggle svg {
-        width: 1.125rem;
-        height: 1.125rem;
-      }
-
-      .password-field input::-ms-reveal {
-        display: none;
-      }
-
       .auth-button-primary {
         display: inline-flex;
         align-items: center;
@@ -424,6 +388,7 @@
       }
     </style>
     <link rel="stylesheet" href="/auth-page-theme.css" />
+    <link rel="stylesheet" href="/password-reveal.css" />
     <link rel="stylesheet" href="/auth-mesh.css" />
     <link rel="stylesheet" href="/site-header.css" />
     <script src="/auth-mesh.js?v=${version}" defer></script>
@@ -460,16 +425,17 @@
                 <a href="/forgot-password">Forgot?</a>
               </div>
               <div class="password-field">
-                <input class="auth-input-sm" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
-                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-controls="password" aria-pressed="false" title="Show password">
-                  <svg class="password-toggle-show" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
-                    <circle cx="12" cy="12" r="2.5"></circle>
-                  </svg>
-                  <svg class="password-toggle-hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
-                    <path d="m3 3 18 18"></path>
-                    <path d="M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.5 17.5 0 0 1-3.1 3.8M6.2 6.2C3.8 7.9 2.5 12 2.5 12s3.5 6 9.5 6a10.7 10.7 0 0 0 3.1-.5"></path>
-                    <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>
+                <span class="password-reveal-pill" aria-hidden="true"></span>
+                <input class="auth-input-sm password-reveal-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
+                <button class="password-reveal-toggle" type="button" data-password-reveal aria-controls="password" aria-label="Show password" aria-pressed="false" title="Show password">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="eye-path" d="M2 12C5 12.5 19 12.5 22 12C19 13 5 13 2 12Z"></path>
+                    <circle class="eye-pupil" cx="12" cy="12" r="2.6"></circle>
+                    <g class="eye-lashes">
+                      <path d="M6 15.5 4.6 17.5"></path>
+                      <path d="M12 16.2V18.6"></path>
+                      <path d="M18 15.5 19.4 17.5"></path>
+                    </g>
                   </svg>
                 </button>
               </div>
