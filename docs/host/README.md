@@ -224,6 +224,27 @@ host never uses ([third-party dependencies](../security/dependency-security-audi
 `rqlited` is missing (`RQLITED=/path`). `python -m forkmesh_host rss` reports
 memory after importing everything.
 
+### Sign in on a local run
+
+A bare `serve` answers 421 on `127.0.0.1`, returns `service_temporarily_unavailable`
+from login and signup, and never creates the demo account. Set three variables
+first (keep the same `DATA_KEY` between restarts, or the database stops opening):
+
+```sh
+export FORKMESH_VAR_DATA_KEY=$(openssl rand -hex 32)
+export FORKMESH_PUBLIC_HOSTS=127.0.0.1,localhost
+export FORKMESH_VAR_FORKMESH_PLATFORM=local
+```
+
+`FORKMESH_PLATFORM` defaults to `vps`, where the localhost demo account is
+never created. Anything else creates `demo@forkmesh.local` / `forkmesh-demo`,
+already email-verified, so no mail server is needed. It is an admin, so the
+first login answers `totp_setup_required` with a `totpSecret`. Add that secret
+to an authenticator app (the login page shows a QR code) and enter the
+six-digit code. Without a mail provider a normal signup stays on "Pending
+verification", except that a signup with an `@forkmesh.local` address is
+marked verified on a local run (same gate: never on `vps`, localhost only).
+
 ## Operations
 
 - Deployed by `tools/next_deploy.py` ([fleet tooling](../operations/fleet-tooling.md)).
