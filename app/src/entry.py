@@ -22809,7 +22809,8 @@ async def _account_signup(env, request):
     account_names.apply_case(rec, account_names.clean_case(
         name, clean_string(data.get("nodeName", ""), MAX_NODE_NAME)))
     rec["status"] = "active"
-    rec["email_verified"] = bool(rec.get("email_verified", False))
+    rec["email_verified"] = bool(rec.get("email_verified", False)) or \
+        _is_local_dev_demo_email(env, request, email)
     recovery_code = ""
     if not email:
         recovery_code = await _account_recovery.issue(rec)
@@ -24937,6 +24938,17 @@ def _is_local_demo_request(request):
         )
     except Exception:
         return False
+
+
+def _is_local_dev_demo_email(env, request, email):
+    # Same gate as _ensure_local_demo_account: never on a VPS host, where the
+    # Host header is attacker-influenced. ".local" cannot receive real mail.
+    if str(getattr(env, "FORKMESH_PLATFORM", "") or "").strip().lower() == "vps":
+        return False
+    return (
+        _is_local_demo_request(request)
+        and email.endswith("@" + LOCAL_DEMO_EMAIL.partition("@")[2])
+    )
 
 
 async def _ensure_local_demo_account(
